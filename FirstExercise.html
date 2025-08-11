@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <Title>Can U Guess ❓</Title>
+        <link rel="icon" href="img/guess.png">
+    </head>
+
+
+
+    <body>
+        <center>
+
+
+            <div class="game-container">
+                <h1>Guess the Number from 1 to 9</h1>
+                <input id="guessnum" type="number" min="1" max="9">
+                <button onclick="check()">Check</button>
+                <p id="result">Check if you are right or wrong!</p>
+                <p id="score">Score: 10</p>
+                
+   
+            </div>
+
+
+        </center>
+
+
+
+    </body>
+
+
+    <style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #186e93, #746e94);
+        overflow: hidden;
+        perspective: 1000px;
+    }
+
+    .game-container {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(97, 73, 194, 0.3);
+        backdrop-filter: blur(10px);
+        transition: transform 0.1s ease;
+    }
+
+    h1 {
+        color: white;
+        margin-bottom: 20px;
+        text-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    input {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        margin: 10px;
+        text-align: center;
+        width: 100px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(45deg, #ff7e5f, #feb47b);
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    p {
+        color: white;
+        font-size: 18px;
+        margin-top: 10px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    </style>
+
+
+
+
+
+    <script>
+
+
+    const gameContainer = document.querySelector(".game-container");
+
+
+    document.addEventListener("mousemove", (e) => {
+    let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+    let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+    gameContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+
+
+    var guessnum=document.getElementById("guessnum")
+    var result=document.getElementById("result")
+    var randomnum=Math.floor(Math.random()*10)
+    var totalscore=10
+    var score=document.getElementById("score")
+    var correct=document.getElementById("correct")
+    function check()
+    {
+        var enterednumber = guessnum.value
+        if(randomnum==enterednumber)
+    {
+        console.log("Right")
+        result.textContent="Right" 
+        alert("You Won") 
+    
+    }
+    else{
+        totalscore=totalscore-1
+        score.textContent="score :"+totalscore
+        
+        result.textContent="Wrong"
+        correct.textContent="Correct :"+randomnum
+        alert("You Lost")
+    }
+    }
+
+
+</script>
+</html>
